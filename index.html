@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A browser-based linear programming solver using the two-phase simplex method.">
+  <title>Simplex Solver | Linear Programming</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">Σ</span><span>Simplex Solver</span></a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="active" href="index.html">Home</a>
+      <a href="solver.html">Solver</a>
+      <a href="history.html">Problem History</a>
+      <a href="about.html">About Us</a>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">🌙</button>
+  </header>
+
+  <main>
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <p class="eyebrow">LINEAR PROGRAMMING TOOL</p>
+        <h1>Make better decisions with the <span class="text-accent">Simplex Method.</span></h1>
+        <p class="hero-description">Set up a linear programming model, follow each simplex-tableau iteration, and review the feasible region and optimal result.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="solver.html">Open the Solver <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary" href="history.html">View Problem History</a>
+        </div>
+        <p class="hero-footnote">Decision variables are assumed to be non-negative.</p>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of a simplex tableau">
+        <div class="visual-float visual-float-one">OPTIMAL</div>
+        <div class="visual-table-card">
+          <div class="visual-table-top"><span></span><span></span><span></span><b>Simplex Tableau</b></div>
+          <div class="visual-equation">Z = 3x₁ + 5x₂</div>
+          <div class="visual-table-grid">
+            <span>Basis</span><span>x₁</span><span>x₂</span><span>RHS</span>
+            <b>s₁</b><span>2</span><span>3</span><span>12</span>
+            <b>s₂</b><span>4</span><span>1</span><span>8</span>
+            <b>Z</b><span>-3</span><span>-5</span><span>0</span>
+          </div>
+        </div>
+        <div class="visual-float visual-float-two">x₂ = 4</div>
+      </div>
+    </section>
+
+    <section class="section-wrap feature-section">
+      <div class="section-heading">
+        <p class="eyebrow">TOOLS & FEATURES</p>
+        <h2>Everything in one workspace</h2>
+        <p>From model entry to a documented answer, each part of the workflow is connected.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">▦</div><h3>Step-by-step tableaus</h3><p>See the basis, variable columns, RHS, pivot element, entering variable, and leaving variable for each recorded iteration.</p></article>
+        <article class="feature-card"><div class="feature-icon">◉</div><h3>Feasible-region graph</h3><p>For two-variable models, view constraint boundaries, the feasible region, and the optimal point on a coordinate graph.</p></article>
+        <article class="feature-card"><div class="feature-icon">◷</div><h3>Problem history</h3><p>Keep a local record of submitted models and open a saved problem to review its full solution later.</p></article>
+        <article class="feature-card"><div class="feature-icon">⇩</div><h3>Downloadable results</h3><p>Export the model and solution as a Word-compatible document or a plain-text report.</p></article>
+      </div>
+    </section>
+
+    <section class="section-wrap callout-section">
+      <div><p class="eyebrow">READY TO BEGIN?</p><h2>Build and solve your linear program.</h2><p>Enter objective coefficients and constraints to get started.</p></div>
+      <a class="button button-primary" href="solver.html">Go to Solver →</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><p>© 2026 Simplex Solver · Linear Programming Tool</p><a href="about.html">About Us</a></footer>
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enter and solve a linear programming model with the simplex method.">
+
+    <title>Simplex Solver | Calculator</title>
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="results.css">
+
+    <script src="script.js/simplex.js" defer></script>
+    <script src="script.js/app.js" defer></script>
+    <script src="script.js/graph.js" defer></script>
+    <script src="script.js/results.js" defer></script>
+    <script src="script.js/export.js" defer></script>
+    <script src="script.js/solver.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+    <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">Σ</span>
+        <span>Simplex Solver</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="solver.html">Solver</a>
+        <a href="history.html">Problem History</a>
+        <a href="about.html">About Us</a>
+    </nav>
+
+    <button
+        class="theme-toggle"
+        id="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        title="Switch theme"
+    >🌙</button>
+</header>
+
+<main class="page-main section-wrap">
+
+    <div class="page-heading">
+        <p class="eyebrow">LINEAR PROGRAMMING</p>
+        <h1>Simplex Method Calculator</h1>
+        <p>
+            Enter a linear programming model. All decision variables
+            are assumed to be non-negative.
+        </p>
+    </div>
+
+    <!-- MODEL INPUT -->
+    <section class="panel input-panel" aria-labelledby="model-title">
+
+        <div class="panel-heading">
+            <div>
+                <p class="eyebrow">01 / MODEL INPUT</p>
+                <h2 id="model-title">Define your model</h2>
+            </div>
+            <span class="step-pill">INPUT</span>
+        </div>
+
+        <form id="solver-form" novalidate>
+
+            <div class="form-top-grid">
+
+                <div class="form-field">
+                    <label for="objective-type">Objective type</label>
+                    <select id="objective-type" name="objectiveType">
+                        <option value="maximize" selected>Maximize</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label for="variable-count">Decision variables</label>
+                    <select id="variable-count" name="variableCount">
+                        <option value="1">1 variable</option>
+                        <option value="2" selected>2 variables</option>
+                        <option value="3">3 variables</option>
+                        <option value="4">4 variables</option>
+                        <option value="5">5 variables</option>
+                        <option value="6">6 variables</option>
+                        <option value="7">7 variables</option>
+                        <option value="8">8 variables</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-field block-field">
+                <label>Objective function coefficients</label>
+
+                <p class="field-hint">
+                    Enter the number multiplying each variable.
+                    For example, Z = 3x + 5y uses 3 and 5.
+                </p>
+
+                <div id="objective-coefficients" class="coefficient-grid"></div>
+            </div>
+
+            <div class="constraints-title-row">
+                <div>
+                    <h3>Constraints</h3>
+                    <p class="field-hint">
+                        Enter each constraint as coefficients, a relation,
+                        and a right-hand side.
+                    </p>
+                </div>
+
+                <span id="constraint-count" class="muted-count">2 / 12</span>
+            </div>
+
+            <div id="constraint-list" class="constraint-list"></div>
+
+            <div class="form-inline-actions">
+                <button
+                    class="button button-small button-secondary"
+                    id="add-constraint"
+                    type="button"
+                >＋ Add constraint</button>
+
+                <button
+                    class="text-button"
+                    id="load-example"
+                    type="button"
+                >Load example model</button>
+            </div>
+
+            <div class="assumption-note">
+                <strong>Assumption:</strong>
+                Variables are restricted to non-negative values.
+                Coefficients must be finite numbers. Use the relation
+                selector for ≤, ≥, or =.
+            </div>
+
+            <div class="form-actions">
+                <button
+                    class="button button-secondary"
+                    id="clear-form"
+                    type="button"
+                >Clear form</button>
+
+                <button
+                    class="button button-primary"
+                    id="solve-button"
+                    type="submit"
+                >
+                    Solve model <span aria-hidden="true">→</span>
+                </button>
+            </div>
+
+            <div
+                id="solver-feedback"
+                class="feedback"
+                role="alert"
+                aria-live="polite"
+                hidden
+            ></div>
+
+        </form>
+    </section>
+
+    <!-- RESULTS -->
+    <section
+        id="results-section"
+        class="results-section"
+        hidden
+        aria-labelledby="results-title"
+    >
+
+        <div class="results-topline">
+            <div>
+                <p class="eyebrow">02 / SOLUTION</p>
+                <h2 id="results-title">Solution Report</h2>
+            </div>
+
+            <div class="export-actions">
+                <button
+                    class="button button-small button-secondary"
+                    id="download-word"
+                    type="button"
+                >⇩ Word (.doc)</button>
+
+                <button
+                    class="button button-small button-secondary"
+                    id="download-text"
+                    type="button"
+                >⇩ Text (.txt)</button>
+            </div>
+        </div>
+
+        <!-- FIRST: SIMPLEX TABLEAUS -->
+        <section class="panel tableau-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">01 / ITERATION DETAILS</p>
+                    <h2>Simplex Tableaus</h2>
+                    <p class="field-hint">
+                        View the starting tableau, every pivot iteration,
+                        ratio test, and row operation.
+                    </p>
+                </div>
+            </div>
+
+            <div id="tableau-container"></div>
+        </section>
+
+        <!-- SECOND: CONSTRAINT REPORT -->
+        <section class="panel report-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">02 / FEASIBILITY CHECK</p>
+                    <h2>Constraint Activity</h2>
+                </div>
+            </div>
+
+            <div id="constraints-report" class="table-wrap"></div>
+        </section>
+
+        <!-- THIRD: FINAL OPTIMAL SOLUTION -->
+        <section class="panel final-solution-panel">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">03 / FINAL ANSWER</p>
+                    <h2>Optimal Solution</h2>
+                </div>
+            </div>
+
+            <div id="solution-summary"></div>
+        </section>
+
+        <!-- LAST: GRAPH -->
+        <section class="panel graph-panel" id="graph-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">04 / VISUALIZATION</p>
+                    <h2>Feasible-Region Graph</h2>
+                </div>
+
+                <span class="step-pill">2 VARIABLES</span>
+            </div>
+
+            <p id="graph-note" class="field-hint">
+                The graph is available for models with exactly two decision variables.
+            </p>
+
+            <div class="graph-wrap">
+                <canvas
+                    id="feasible-graph"
+                    aria-label="Graph of the feasible region and constraint lines"
+                ></canvas>
+
+                <div id="graph-tooltip" class="graph-tooltip" hidden></div>
+            </div>
+
+            <div id="graph-legend" class="graph-legend"></div>
+
+        </section>
+
+        <div class="after-results-actions">
+            <button
+                class="button button-secondary"
+                id="clear-results"
+                type="button"
+            >Clear results</button>
+
+            <a class="button button-primary" href="history.html">
+                Open problem history →
+            </a>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="site-footer">
+    <p>
+        © 2026 Simplex Solver · Numerical results use floating-point
+        arithmetic and tolerance checks.
+    </p>
+    <a href="about.html">About Us</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simplex Solver | Problem History</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js/app.js" defer></script><script src="script.js/history.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">Σ</span><span>Simplex Solver</span></a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="solver.html">Solver</a><a class="active" href="history.html">Problem History</a><a href="about.html">About Us</a></nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">🌙</button>
+  </header>
+  <main class="page-main section-wrap">
+    <div class="page-heading page-heading-row"><div><p class="eyebrow">SAVED LOCALLY IN THIS BROWSER</p><h1>Problem History</h1><p>Open a saved problem to view its inputs, result, and simplex iterations.</p></div><div class="heading-actions"><a href="solver.html" class="button button-primary">＋ New problem</a><button class="button button-danger" id="delete-all-history" type="button">Delete all</button></div></div>
+    <div id="history-feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+    <section id="history-list" class="history-list" aria-live="polite"></section>
+  </main>
+  <footer class="site-footer"><p>History is stored only in this browser using local storage.</p><a href="about.html">About Us</a></footer>
+</body>
+</html>
